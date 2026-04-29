@@ -28,4 +28,21 @@ export class GroupsService {
   leaveGroup(groupId: string): Observable<{ message: string }> {
     return this.http.delete<{ message: string }>(`${this.api}/api/groups/${groupId}/members`)
   }
+
+  // ── Invitations ──────────────────────────────────────────
+  getGroupMembers(groupId: string): Observable<{ members: any[] }> {
+    return this.http.get<{ members: any[] }>(`${this.api}/api/groups/${groupId}/members`)
+  }
+
+  sendGroupInvite(groupId: string, email: string, message?: string): Observable<{ invitation: any }> {
+    return this.http.post<{ invitation: any }>(`${this.api}/api/groups/invite`, {
+      groupId,
+      recipientEmail: email,
+      message
+    })
+  }
+
+  getGroupSessions(groupId: string): Observable<{ sessions: any[] }> {
+    return this.http.get<{ sessions: any[] }>(`${this.api}/api/groups/${groupId}/sessions`)
+  }
 }
