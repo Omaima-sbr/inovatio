@@ -28,15 +28,25 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./pages/user/shell/user-shell.component').then(m => m.UserShellComponent),
     children: [
-      // ✅ Redirige /user vers /user/profile par défaut
-      { path: '', redirectTo: 'profile', pathMatch: 'full' },
+      // ✅ Redirige /user vers /user/dashboard par défaut
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
 
-      // ✅ OMAIMA — Module 02
+      // ✅ OMAIMA — Dashboard Principal
+      { path: 'dashboard', loadComponent: () => import('./pages/Omaima/dashboard/dashboard.component').then(m => m.DashboardComponent) },
+
+      // ✅ OMAIMA — Module 02 — Profile
       { path: 'profile', loadComponent: () => import('./pages/Omaima/profile/profile-view/profile-view.component').then(m => m.ProfileViewComponent) },
       { path: 'profile/edit', loadComponent: () => import('./pages/Omaima/profile/profile-edit/profile-edit.component').then(m => m.ProfileEditComponent) },
+
+      // ✅ OMAIMA — Module 02 — Groups
       { path: 'groups', loadComponent: () => import('./pages/Omaima/groups/groups-list/groups-list.component').then(m => m.GroupsListComponent) },
       { path: 'groups/create', loadComponent: () => import('./pages/Omaima/groups/group-create/group-create.component').then(m => m.GroupCreateComponent) },
       { path: 'groups/:id', loadComponent: () => import('./pages/Omaima/groups/group-detail/group-detail.component').then(m => m.GroupDetailComponent) },
+
+      // ✅ OMAIMA — Module 02 — Invitations
+      { path: 'invitations', loadComponent: () => import('./pages/Omaima/invitations/invitations.component').then(m => m.InvitationsComponent) },
+
+      // ✅ OMAIMA — Module 03 — Analytics
       { path: 'analytics', loadComponent: () => import('./pages/Omaima/analytics/analytics-dashboard/analytics-dashboard.component').then(m => m.AnalyticsDashboardComponent) },
     ]
   },

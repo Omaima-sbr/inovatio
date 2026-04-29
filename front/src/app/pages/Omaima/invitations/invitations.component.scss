@@ -1,0 +1,376 @@
+$gold:    #d4a843;
+$blue:    #3d6af0;
+$green:   #27ae60;
+$bg:      #080a10;
+$surface: #0e1118;
+$border:  #1e2334;
+$text:    #dde2f0;
+$muted:   #4a5270;
+$red:     #e74c3c;
+
+.invitations {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+// ── HEADER ────────────────────────────────────
+.invitations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid $border;
+
+  h1 { margin: 0 }
+  p { margin: 0 }
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: $text;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: $muted;
+  line-height: 1.5;
+}
+
+.invite-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba($red, .3), rgba($red, .1));
+  border: 2px solid rgba($red, .4);
+  color: $red;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1) }
+  50% { transform: scale(1.05) }
+}
+
+// ── SUCCESS MESSAGE ────────────────────────────────────── 
+.success-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba($green, .12);
+  border: 1px solid rgba($green, .25);
+  color: $green;
+  font-size: 13px;
+  margin-bottom: 20px;
+  animation: slideDown .3s ease;
+
+  .success-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+}
+
+// ── ERROR MESSAGE ────────────────────────────────────── 
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba($red, .12);
+  border: 1px solid rgba($red, .25);
+  color: $red;
+  font-size: 13px;
+  margin-bottom: 20px;
+
+  .error-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── INVITATIONS LIST ────────────────────────────────────── 
+.invitations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.invitation-card {
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid $border;
+  background: rgba($surface, .4);
+  backdrop-filter: blur(8px);
+  transition: all .3s ease;
+
+  &:hover {
+    border-color: rgba($gold, .3);
+    background: rgba($surface, .6);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .3);
+  }
+}
+
+.invitation-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.invitation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba($border, .5);
+}
+
+.group-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: $text;
+  margin: 0;
+  flex: 1;
+}
+
+.invitation-date {
+  font-size: 11px;
+  color: $muted;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.invitation-text {
+  font-size: 13px;
+  color: $text;
+  margin: 0;
+  line-height: 1.6;
+
+  strong {
+    color: $gold;
+    font-weight: 600;
+  }
+}
+
+.invitation-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .25s ease;
+  font-family: inherit;
+
+  span {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  &.btn-accept {
+    background: linear-gradient(135deg, rgba($green, .25), rgba($green, .08));
+    border-color: rgba($green, .4);
+    color: $green;
+
+    &:hover {
+      background: linear-gradient(135deg, rgba($green, .35), rgba($green, .15));
+      border-color: rgba($green, .5);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba($green, .2);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+
+  &.btn-decline {
+    background: linear-gradient(135deg, rgba($red, .15), rgba($red, .05));
+    border-color: rgba($red, .3);
+    color: $red;
+
+    &:hover {
+      background: linear-gradient(135deg, rgba($red, .25), rgba($red, .1));
+      border-color: rgba($red, .4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba($red, .15);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+}
+
+// ── LOADING STATE ────────────────────────────────────
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 80px 20px;
+  text-align: center;
+
+  p {
+    font-size: 14px;
+    color: $muted;
+    margin: 0;
+  }
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba($gold, .2);
+  border-top-color: $gold;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg) }
+}
+
+// ── EMPTY STATE ────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  border: 2px dashed $border;
+  border-radius: 14px;
+  background: rgba($surface, .2);
+
+  .empty-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: $text;
+    margin: 0 0 8px 0;
+  }
+
+  p {
+    font-size: 13px;
+    color: $muted;
+    margin: 0 0 24px 0;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.btn-link {
+  display: inline-block;
+  padding: 11px 24px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba($blue, .3), rgba($gold, .15));
+  border: 1px solid rgba($gold, .4);
+  color: $gold;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .25s ease;
+  font-family: inherit;
+
+  &:hover {
+    background: linear-gradient(135deg, rgba($blue, .4), rgba($gold, .25));
+    transform: translateY(-2px);
+  }
+}
+
+// ── RESPONSIVE DESIGN ────────────────────────────────────
+@media (max-width: 768px) {
+  .invitations {
+    max-width: 100%;
+  }
+
+  .invitations-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .invite-badge {
+    align-self: flex-start;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .invitation-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .invitation-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 20px;
+  }
+
+  .invitation-card {
+    padding: 16px;
+  }
+
+  .group-name {
+    font-size: 16px;
+  }
+
+  .empty-state {
+    padding: 60px 16px;
+  }
+
+  .empty-icon {
+    font-size: 48px;
+  }
+}

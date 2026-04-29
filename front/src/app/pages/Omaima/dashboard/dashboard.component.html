@@ -1,0 +1,170 @@
+<div class="dashboard">
+  <!-- ── HEADER SECTION ────────────────────────────────────── -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div>
+        <h1 class="welcome-title">
+          Bienvenue, <span class="highlight">{{ profile?.prenom || 'Étudiant' }}</span>
+        </h1>
+        <p class="welcome-subtitle">Gérez vos groupes, suivez vos progrès et collaborez avec vos pairs</p>
+      </div>
+      <div class="quick-nav">
+        <a routerLink="/user/profile" class="nav-btn primary">
+          <span class="icon">👤</span> Profil
+        </a>
+        <a routerLink="/user/groups" class="nav-btn secondary">
+          <span class="icon">👥</span> Groupes
+        </a>
+        <a routerLink="/user/invitations" class="nav-btn secondary">
+          <span class="icon">📬</span> Invitations
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STATS CARDS GRID ────────────────────────────────────── -->
+  <div class="stats-grid" *ngIf="!loading && stats">
+    <!-- Carte: Taux de complétion -->
+    <div class="stat-card completion">
+      <div class="stat-icon" [style.background]="completionColor">
+        <span>📊</span>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Taux de Complétion</p>
+        <h3 class="stat-value">{{ stats.tauxCompletion || 0 }}%</h3>
+        <div class="stat-meta">
+          <span class="meta-badge" [style.background-color]="completionColor">
+            {{ stats.sessionsRealisees }}/{{ stats.sessionsTotales }} sessions
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte: Streak -->
+    <div class="stat-card streak">
+      <div class="stat-icon">
+        <span>{{ streakIcon }}</span>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Votre Série</p>
+        <h3 class="stat-value">{{ stats.streakJours }}</h3>
+        <p class="stat-meta-text">jours consécutifs</p>
+      </div>
+    </div>
+
+    <!-- Carte: Heures Étudiées -->
+    <div class="stat-card hours">
+      <div class="stat-icon">
+        <span>⏱️</span>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Heures Cette Semaine</p>
+        <h3 class="stat-value">{{ stats.heuresRealisees || 0 }}h</h3>
+        <div class="stat-meta">
+          <span class="meta-badge secondary">
+            Objectif: {{ stats.heuresPlanifiees }}h
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte: Matières -->
+    <div class="stat-card subjects">
+      <div class="stat-icon">
+        <span>📚</span>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Matières Actives</p>
+        <h3 class="stat-value">{{ stats.parMatiere?.length || 0 }}</h3>
+        <p class="stat-meta-text">en cours d'étude</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROGRESS BY SUBJECT ────────────────────────────────────── -->
+  <div class="section" *ngIf="!loading && stats && stats.parMatiere && stats.parMatiere.length > 0">
+    <div class="section-header">
+      <h2>Progression par Matière</h2>
+      <a routerLink="/user/analytics" class="link-more">Voir tout →</a>
+    </div>
+    <div class="subjects-list">
+      <div class="subject-item" *ngFor="let subject of stats.parMatiere.slice(0, 5)">
+        <div class="subject-name">{{ subject.matiereId }}</div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="subject.progression"></div>
+        </div>
+        <span class="progress-text">{{ subject.progression }}%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── INVITATIONS SECTION ────────────────────────────────────── -->
+  <div class="section" *ngIf="!loading && invitations.length > 0">
+    <div class="section-header">
+      <h2>Invitations en Attente</h2>
+      <a routerLink="/user/invitations" class="link-more">Voir toutes →</a>
+    </div>
+    <div class="invitations-preview">
+      <div class="invitation-preview" *ngFor="let inv of invitations">
+        <div class="inv-header">
+          <span class="inv-icon">📬</span>
+          <div class="inv-info">
+            <p class="inv-group">{{ inv.groupNom || 'Groupe' }}</p>
+            <p class="inv-from">De: {{ inv.invitantNom || 'Un utilisateur' }}</p>
+          </div>
+        </div>
+        <a routerLink="/user/invitations" class="inv-link">Répondre →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GROUPS SECTION ────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Vos Groupes d'Étude</h2>
+      <a routerLink="/user/groups" class="link-more">Voir tous →</a>
+    </div>
+    
+    <div *ngIf="!loading && groups.length > 0" class="groups-grid">
+      <div class="group-card" *ngFor="let group of groups" [routerLink]="['/user/groups', group._id]">
+        <div class="group-header">
+          <h3 class="group-name">{{ group.nom }}</h3>
+          <span class="group-badge">{{ group.membres.length }}/{{ group.maxMembres }}</span>
+        </div>
+        <div class="group-members">
+          <span class="member-avatar" *ngFor="let member of group.membres.slice(0, 3)">
+            {{ member.userId.substring(0, 1).toUpperCase() }}
+          </span>
+          <span class="member-more" *ngIf="group.membres.length > 3">
+            +{{ group.membres.length - 3 }}
+          </span>
+        </div>
+        <div class="group-footer">
+          <span class="group-status" [class.public]="group.isPublic">
+            {{ group.isPublic ? 'Public' : 'Privé' }}
+          </span>
+          <span class="group-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && groups.length === 0" class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h3>Aucun groupe pour le moment</h3>
+      <p>Créez votre premier groupe d'étude et commencez à collaborer</p>
+      <a routerLink="/user/groups/create" class="btn-create">+ Créer un Groupe</a>
+    </div>
+  </div>
+
+  <!-- ── LOADING STATE ────────────────────────────────────── -->
+  <div class="loading" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Chargement de votre tableau de bord...</p>
+  </div>
+
+  <!-- ── ERROR STATE ────────────────────────────────────── -->
+  <div class="error-banner" *ngIf="error">
+    <span class="error-icon">⚠️</span>
+    <span>{{ error }}</span>
+  </div>
+</div>
